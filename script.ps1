@@ -51,12 +51,17 @@ $Batch   = 64
 $Seed    = 42
 
 # Each entry: @{ Model = key; Epochs = n }. Epoch counts follow the brief.
+# Ex 1.6b asks to train ResNet-18 "for the same number of epochs as AlexNet and
+# GoogLeNet", so all four FROM-SCRATCH models use the SAME 25 epochs (a fair
+# comparison for Ex 1.4). The example commands in the assignment's Submission
+# section are just illustrative usage. Pretrained models keep 15 (= 5 frozen + 10
+# unfrozen), exactly the two-stage snippet the assignment prescribes.
 $Runs = @(
-    @{ Model = "alexnet";              Epochs = 10 }   # AlexNet, no LRN        (Ex 1.2 baseline)
-    @{ Model = "alexnet_lrn";          Epochs = 10 }   # AlexNet + LRN          (Ex 1.2)
+    @{ Model = "alexnet";              Epochs = 25 }   # AlexNet, no LRN        (Ex 1.2 baseline)
+    @{ Model = "alexnet_lrn";          Epochs = 25 }   # AlexNet + LRN          (Ex 1.2)
     @{ Model = "googlenet";            Epochs = 25 }   # GoogLeNet 224 + 2 aux  (Ex 1.3)
-    @{ Model = "resnet18";             Epochs = 20 }   # ResNet-18 from scratch (Ex 1.6b)
-    @{ Model = "vit_small";            Epochs = 20 }   # ViT-Small from scratch (Ex 2)
+    @{ Model = "resnet18";             Epochs = 25 }   # ResNet-18 from scratch (Ex 1.6b)
+    @{ Model = "vit_small";            Epochs = 25 }   # ViT-Small from scratch (Ex 2)
     @{ Model = "resnet18_pretrained";  Epochs = 15 }   # ResNet-18 fine-tuned   (Ex 1.6c)
     @{ Model = "vit_b16_pretrained";   Epochs = 15 }   # ViT-B/16 fine-tuned    (Ex 2)
     @{ Model = "alexnet_pretrained";   Epochs = 15 }   # AlexNet pretrained     (Ex 1.5)

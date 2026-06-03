@@ -41,13 +41,18 @@ BATCH=64
 SEED=42
 QUICK=0
 
-# Each entry: "model_key epochs". Epoch counts follow the assignment brief.
+# Ex 1.6b asks to train ResNet-18 "for the same number of epochs as AlexNet and
+# GoogLeNet", so all four FROM-SCRATCH models use the SAME 25 epochs (a fair
+# comparison for Ex 1.4). The example commands in the assignment's Submission
+# section are just illustrative usage. Pretrained models keep 15 (= 5 frozen + 10
+# unfrozen), exactly the two-stage snippet the assignment prescribes.
+# Each entry: "model_key epochs".
 RUNS=(
-    "alexnet 10"               # AlexNet, no LRN          (Ex 1.2 baseline)
-    "alexnet_lrn 10"           # AlexNet + LRN            (Ex 1.2)
+    "alexnet 25"               # AlexNet, no LRN          (Ex 1.2 baseline)
+    "alexnet_lrn 25"           # AlexNet + LRN            (Ex 1.2)
     "googlenet 25"             # GoogLeNet 224 + 2 aux    (Ex 1.3)
-    "resnet18 20"              # ResNet-18 from scratch   (Ex 1.6b)
-    "vit_small 20"             # ViT-Small from scratch   (Ex 2)
+    "resnet18 25"              # ResNet-18 from scratch   (Ex 1.6b)
+    "vit_small 25"             # ViT-Small from scratch   (Ex 2)
     "resnet18_pretrained 15"   # ResNet-18 fine-tuned     (Ex 1.6c)
     "vit_b16_pretrained 15"    # ViT-B/16 fine-tuned      (Ex 2)
     "alexnet_pretrained 15"    # AlexNet pretrained       (Ex 1.5)
