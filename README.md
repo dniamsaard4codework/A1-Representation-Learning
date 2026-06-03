@@ -139,6 +139,31 @@ python plots/plot_results.py
 `train.py` is an alias, so `python train.py --model resnet18 ... --train` works
 identically.
 
+### Reproduce everything in one go
+
+To run the whole experiment end to end (train all 9 models with the exact settings
+above, evaluate each on the test set, log to `results/results.json`, and regenerate
+all figures), use the bundled scripts. Both are safe to re-run: each model overwrites
+only its own result row.
+
+```bash
+# Linux / macOS
+bash script.sh                      # full pipeline (all models)
+bash script.sh --quick              # 1-epoch smoke run of every model (sanity check)
+bash script.sh resnet18 vit_small   # only the named models
+```
+
+```powershell
+# Windows (PowerShell) — equivalent to script.sh
+.\script.ps1                        # full pipeline (all models)
+.\script.ps1 -Quick                 # 1-epoch smoke run of every model (sanity check)
+.\script.ps1 resnet18 vit_small     # only the named models
+```
+
+Both pick up the project's `.venv` interpreter automatically and end by calling
+`plots/plot_results.py`. If PowerShell blocks the script with an execution-policy
+error, run `powershell -ExecutionPolicy Bypass -File script.ps1`.
+
 ---
 
 ## Results
@@ -246,28 +271,19 @@ ViT-B/16 (pretrained, fine-tuned) — best overall (97.9 %):
 
 ## Discussion
 
-**The best model is the pretrained ViT-B/16 (97.9 %)** — but only *just*: pretrained
-ResNet-18 (96.4 %) and pretrained GoogLeNet (96.3 %) are right behind it. The real
-headline is that **all four pretrained models cluster at ~92–98 % regardless of
-architecture or size**, because they start from rich ImageNet features and only
-need to *adapt* to CIFAR-10 rather than learn vision from 40 k images. On a small
-dataset, then, **a pretrained Transformer barely beats a pretrained CNN — and the
-CNN gets there at a fraction of the cost** (GoogLeNet fine-tunes in 69 s/epoch vs
-ViT-B/16's 215 s/epoch, with ~7× fewer parameters). Among the **from-scratch**
-models, **ResNet-18 wins (92.5 %)** — its skip connections make optimization easy —
-just ahead of GoogLeNet (90.8 %), then AlexNet (87.7 %) and finally **ViT-Small
-(73.5 %)**. That AlexNet has the **most parameters of any model (57 M)** yet trails
-the 11 M ResNet-18 and 10.6 M GoogLeNet from scratch is the classic lesson that
-**more parameters ≠ better**. On **training speed** (Ex 1.4), the from-scratch CNNs
-diverge too: ResNet-18 is fastest at **46 s/epoch** and AlexNet **54 s**, while
-**GoogLeNet is slowest at 83 s** — its depth and parallel Inception branches cost the
-most compute despite having the fewest parameters of the three. The overall CNN-vs-Transformer takeaway: CNNs have
-built-in **inductive biases** (locality, translation equivariance) that make them
-**data-efficient**, so they shine from scratch on a small dataset; a Transformer
-has none and is **data-hungry**, so ViT-Small is the weakest from scratch yet
-ViT-B/16 is the top model once pretrained. **Rule of thumb:** for small data, reach
-for a CNN or a pretrained model; Transformers pull ahead only with large-scale
-pretraining or data.
+The best model overall was the pretrained ViT-B/16 at 97.9 %, but it only just edged
+out the pretrained ResNet-18 (96.4 %) and GoogLeNet (96.3 %) while costing far more to
+train, so the real takeaway is that every pretrained model landed around 92–98 %
+regardless of architecture because they start from rich ImageNet features and only
+need to adapt to CIFAR-10. Among the from-scratch models ResNet-18 won at 92.5 %,
+ahead of GoogLeNet (90.8 %) and AlexNet (87.7 %), with ViT-Small trailing badly at
+73.5 % despite ViT-B/16 being the top model once pretrained. That gap is the whole
+CNN versus Transformer story on a small dataset: CNNs have built-in inductive biases
+like locality and translation equivariance that make them data-efficient, so they
+learn well from only 40 k images, whereas a Transformer has none of that and stays
+data-hungry until it gets large-scale pretraining. The practical lesson is to reach
+for a CNN (or any pretrained model) on small data, and to expect a Transformer to pull
+ahead only when far more data or pretraining is available.
 
 ### Conceptual answers
 
