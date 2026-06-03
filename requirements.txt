@@ -1,0 +1,19 @@
+# Core dependencies for the A1 Representation Learning assignment.
+#
+# IMPORTANT (GPU): torch/torchvision must match your CUDA. This repo was built and
+# run on an NVIDIA RTX 5060 Ti (Blackwell, sm_120), which needs the CUDA 12.8
+# (cu128) build of PyTorch >= 2.7. Install torch + torchvision from the cu128
+# index, then the rest normally:
+#
+#   uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   uv pip install -r requirements.txt
+#
+# (The torch/torchvision lines below are intentionally left unpinned to a CUDA
+# build so plain `pip install -r requirements.txt` still works on CPU/other CUDA;
+# use the index-url command above for the RTX 5060 Ti.)
+
+torch>=2.7
+torchvision>=0.22
+numpy>=1.26
+matplotlib>=3.8
+tqdm>=4.66

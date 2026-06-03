@@ -1,0 +1,29 @@
+[project]
+name = "a1-representation-learning"
+version = "0.1.0"
+description = "AlexNet, GoogLeNet, ResNet-18 and ViT compared on CIFAR-10 (AIT DL Assignment 1)."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "torch>=2.7",
+    "torchvision>=0.22",
+    "numpy>=1.26",
+    "matplotlib>=3.8",
+    "tqdm>=4.66",
+]
+
+# The RTX 5060 Ti (Blackwell / sm_120) requires the CUDA 12.8 wheels. With uv:
+#   uv venv --python 3.12
+#   uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#   uv pip install -e .            # installs the remaining deps
+#
+# Or, to let uv resolve the cu128 wheels automatically, the source below pins the
+# PyTorch cu128 index for torch/torchvision.
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
