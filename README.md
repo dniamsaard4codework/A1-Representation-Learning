@@ -130,6 +130,10 @@ python run.py --model alexnet_pretrained    --dataset cifar10 --epochs 15 --batc
 python run.py --model googlenet_pretrained  --dataset cifar10 --epochs 15 --batch_size 64 --train   # Ex 1.5
 
 # ---- Test saved weights -------------------------------------------------
+# Trained weights are NOT committed (they are large, regenerable artifacts and
+# exceed GitHub's 100 MB/file limit). Training writes the checkpoint, then --test
+# reads it back, so the two-step flow below reproduces a test-set number from scratch:
+python run.py --model resnet18 --dataset cifar10 --epochs 25 --batch_size 64 --train  # creates checkpoints/resnet18_cifar10.pth
 python run.py --model resnet18 --dataset cifar10 --test --weights checkpoints/resnet18_cifar10.pth
 
 # ---- Regenerate the comparison / analysis graphs ------------------------
@@ -196,6 +200,14 @@ models use the assignment's **two-stage** schedule (freeze backbone 5 epochs →
 unfreeze all). All from-scratch models share the **same 25-epoch budget** (Ex 1.6b)
 and pretrained models use **15** (5+10); only the (unconstrained)
 optimizer/LR/scheduler/loss were tuned.
+
+**Faithfulness notes (deliberate, documented choices).** Two places follow modern
+practice rather than the 2014 paper verbatim, and both are intentional: (1) the
+GoogLeNet **stem uses BatchNorm instead of the paper's LRN** — BN is the standard
+post-2015 replacement and keeps the stem consistent with the lab's Inception
+blocks; (2) each **auxiliary classifier uses an adaptive 4×4 average pool** rather
+than the paper's fixed 5×5/stride-3 pool — it is functionally equivalent for our
+224-input backbone and keeps the head valid for any spatial size that reaches it.
 
 ### Comparison graphs
 
